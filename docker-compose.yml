@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: step172-app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    volumes:
+      - .:/app
+    command: uvicorn step169:app --host 0.0.0.0 --port 8000 --reload
+
+  redis:
+    image: redis:7
+    container_name: step172-redis
+    ports:
+      - "6379:6379"

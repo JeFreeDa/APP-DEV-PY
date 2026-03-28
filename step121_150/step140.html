@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>step140 useEffect</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+body{
+  background:#f5f6f7;
+  font-family:Arial;
+}
+
+.wrap{
+  width:500px;
+  margin:60px auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+}
+
+button{
+  padding:10px 16px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App(){
+
+  const [count, setCount] = React.useState(0)
+
+  React.useEffect(() => {
+    console.log("컴포넌트 최초 실행")
+  }, [])
+
+  const increase = () => {
+    setCount(count + 1)
+  }
+
+  return(
+    <div className="wrap">
+      <h1>140단계 useEffect</h1>
+
+      <h2>count : {count}</h2>
+
+      <button onClick={increase}>
+        증가
+      </button>
+    </div>
+  )
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"))
+root.render(<App />)
+
+</script>
+</body>
+</html>

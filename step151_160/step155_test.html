@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>155단계 테스트</title>
+</head>
+<body>
+  <h1>155단계 - Redis 기반 실시간 상태 공유</h1>
+
+  <input id="msg" type="text" placeholder="메시지 입력">
+  <button onclick="sendMessage()">전송</button>
+
+  <ul id="chat"></ul>
+
+  <script>
+    const socket = new WebSocket("ws://127.0.0.1:8000/ws");
+    const chatList = document.getElementById("chat");
+    const msgInput = document.getElementById("msg");
+
+    socket.onmessage = function(event) {
+      const newItem = document.createElement("li");
+      newItem.innerText = event.data;
+      chatList.appendChild(newItem);
+    };
+
+    function sendMessage() {
+      const messageText = msgInput.value.trim();
+      if (!messageText) return;
+
+      socket.send(messageText);
+      msgInput.value = "";
+    }
+  </script>
+</body>
+</html>

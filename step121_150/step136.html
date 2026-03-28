@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>step136 React 컴포넌트</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#f5f6f7;
+}
+
+.wrap {
+  width:600px;
+  margin:40px auto;
+  background:white;
+  border-radius:14px;
+  padding:20px;
+}
+
+.header {
+  font-size:22px;
+  font-weight:bold;
+}
+
+.content {
+  margin-top:20px;
+}
+
+.footer {
+  margin-top:20px;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Header() {
+  return <div className="header">136단계 Header 영역</div>;
+}
+
+function Content() {
+  return <div className="content">React 컴포넌트 분리 성공</div>;
+}
+
+function Footer() {
+  return <div className="footer">Footer 영역</div>;
+}
+
+function App() {
+  return (
+    <div className="wrap">
+      <Header />
+      <Content />
+      <Footer />
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+
+</script>
+</body>
+</html>

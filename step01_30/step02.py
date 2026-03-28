@@ -1,0 +1,1 @@
+print("억만장자님이 말합니다:\n\"There is nothing that cannot be done.\"")

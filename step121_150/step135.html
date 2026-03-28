@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>step135 React 입문</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+
+    .wrap {
+      width: 520px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #111;
+      color: white;
+    }
+
+    .status {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function Step135App() {
+      const handleClick = () => {
+        alert("React 버튼 클릭 성공");
+      };
+
+      return (
+        <div className="wrap">
+          <h1>135단계 - React 입문</h1>
+          <p>
+            이 화면은 React가 브라우저 안에서 직접 그린 첫 번째 화면입니다.
+          </p>
+          <button onClick={handleClick}>버튼 클릭</button>
+          <div className="status">React 렌더링 완료</div>
+        </div>
+      );
+    }
+
+    const rootNode = document.getElementById("root");
+    const root = ReactDOM.createRoot(rootNode);
+    root.render(<Step135App />);
+  </script>
+</body>
+</html>
